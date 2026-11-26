@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" width="100%" height="100%">
+  <defs>
+    <!-- Hat Gradient -->
+    <linearGradient id="hatGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#965624"/>
+      <stop offset="50%" stop-color="#7A3F16"/>
+      <stop offset="100%" stop-color="#5C2D0C"/>
+    </linearGradient>
+    <linearGradient id="hatBand" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A1E05"/>
+      <stop offset="100%" stop-color="#301303"/>
+    </linearGradient>
+    <!-- Skin Tone -->
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFDEBD"/>
+      <stop offset="100%" stop-color="#F2C59B"/>
+    </linearGradient>
+    <!-- Gold Sheriff Star -->
+    <linearGradient id="goldStar" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF275"/>
+      <stop offset="50%" stop-color="#FED130"/>
+      <stop offset="100%" stop-color="#D49B00"/>
+    </linearGradient>
+    <!-- Yellow Shirt Pattern -->
+    <pattern id="woodyPlaid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#FDD02F"/>
+      <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#E52521" stroke-width="1.8"/>
+      <path d="M 0 8 L 16 8 M 8 0 L 8 16" fill="none" stroke="#E52521" stroke-width="0.8" opacity="0.6"/>
+    </pattern>
+    <!-- Cowhide Spot Pattern -->
+    <filter id="shadowFilter" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadowFilter)">
+    <!-- Pull String Ring on Right Shoulder -->
+    <g transform="translate(325, 270)">
+      <path d="M-40,0 Q-15,-10 0,0" fill="none" stroke="#4A1E05" stroke-width="3" stroke-dasharray="3,2"/>
+      <circle cx="16" cy="0" r="16" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+      <circle cx="16" cy="0" r="8" fill="#F9F9FF" stroke="#1E293B" stroke-width="2.5"/>
+      <!-- Small tag -->
+      <rect x="2" y="16" width="28" height="12" rx="4" fill="#FED130" stroke="#1E293B" stroke-width="1.5"/>
+      <text x="16" y="25" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="7" fill="#1E293B" text-anchor="middle">PULL</text>
+    </g>
+
+    <!-- Body / Torso -->
+    <!-- Yellow Plaid Shirt Base -->
+    <path d="M130,230 L270,230 L285,390 L115,390 Z" fill="url(#woodyPlaid)" stroke="#1E293B" stroke-width="3.5"/>
+    <!-- Center Placket with Big White Buttons -->
+    <rect x="188" y="230" width="24" height="160" fill="#FED130" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="200" cy="275" r="7" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="200" cy="325" r="7" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="200" cy="370" r="7" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+
+    <!-- Left Arm (Waving) -->
+    <g transform="rotate(-15 130 240)">
+      <path d="M130,240 L80,310 L95,325 L145,260 Z" fill="url(#woodyPlaid)" stroke="#1E293B" stroke-width="3.5"/>
+      <path d="M80,310 L65,370 L85,375 L102,320 Z" fill="url(#woodyPlaid)" stroke="#1E293B" stroke-width="3.5"/>
+      <!-- Hand / Cuff -->
+      <rect x="60" y="370" width="28" height="10" rx="3" fill="#FED130" stroke="#1E293B" stroke-width="2"/>
+      <path d="M62,380 C50,395 55,420 72,425 C85,428 95,410 92,385 Z" fill="url(#skinGrad)" stroke="#1E293B" stroke-width="3"/>
+    </g>
+
+    <!-- Right Arm (Hand on Hip / Thumb in Belt) -->
+    <g transform="rotate(10 270 240)">
+      <path d="M270,240 L315,305 L300,320 L255,260 Z" fill="url(#woodyPlaid)" stroke="#1E293B" stroke-width="3.5"/>
+      <path d="M315,305 L300,365 L280,360 L295,315 Z" fill="url(#woodyPlaid)" stroke="#1E293B" stroke-width="3.5"/>
+      <rect x="275" y="360" width="28" height="10" rx="3" fill="#FED130" stroke="#1E293B" stroke-width="2"/>
+      <path d="M275,370 C280,395 305,400 310,380 C312,370 295,365 275,370 Z" fill="url(#skinGrad)" stroke="#1E293B" stroke-width="3"/>
+    </g>
+
+    <!-- Cowhide Vest (Left Side) -->
+    <path d="M128,230 L188,230 L180,375 L120,370 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+    <!-- Black spots on left vest -->
+    <path d="M135,245 Q150,240 145,265 Q130,270 135,245 Z" fill="#1E293B"/>
+    <path d="M160,285 Q180,280 175,310 Q150,315 160,285 Z" fill="#1E293B"/>
+    <path d="M125,320 Q145,330 135,355 Q120,350 125,320 Z" fill="#1E293B"/>
+
+    <!-- Cowhide Vest (Right Side) -->
+    <path d="M212,230 L272,230 L280,370 L220,375 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="3.5"/>
+    <!-- Black spots on right vest -->
+    <path d="M255,245 Q240,240 245,265 Q260,270 255,245 Z" fill="#1E293B"/>
+    <path d="M225,295 Q245,285 240,320 Q220,315 225,295 Z" fill="#1E293B"/>
+    <path d="M255,330 Q275,340 265,365 Q250,360 255,330 Z" fill="#1E293B"/>
+
+    <!-- GOLDEN SHERIFF STAR BADGE -->
+    <g transform="translate(156, 268) scale(1.15)">
+      <!-- Star Dropshadow -->
+      <path d="M0,-18 L5,-6 L18,-5 L9,4 L12,17 L0,10 L-12,17 L-9,4 L-18,-5 L-5,-6 Z" fill="#735C00" transform="translate(0, 3)"/>
+      <!-- Star Shape -->
+      <path d="M0,-18 L5,-6 L18,-5 L9,4 L12,17 L0,10 L-12,17 L-9,4 L-18,-5 L-5,-6 Z" fill="url(#goldStar)" stroke="#735C00" stroke-width="1.8"/>
+      <!-- Little Golden Spheres on Star Points -->
+      <circle cx="0" cy="-18" r="2.5" fill="#FFF275" stroke="#735C00" stroke-width="1"/>
+      <circle cx="18" cy="-5" r="2.5" fill="#FFF275" stroke="#735C00" stroke-width="1"/>
+      <circle cx="12" cy="17" r="2.5" fill="#FFF275" stroke="#735C00" stroke-width="1"/>
+      <circle cx="-12" cy="17" r="2.5" fill="#FFF275" stroke="#735C00" stroke-width="1"/>
+      <circle cx="-18" cy="-5" r="2.5" fill="#FFF275" stroke="#735C00" stroke-width="1"/>
+      <!-- Center Circle with "SHERIFF" -->
+      <circle cx="0" cy="1" r="7.5" fill="#FED130" stroke="#735C00" stroke-width="1.2"/>
+      <text x="0" y="3.5" font-family="'Plus Jakarta Sans', sans-serif" font-weight="900" font-size="4.2" fill="#735C00" text-anchor="middle" letter-spacing="0.5">SHERIFF</text>
+    </g>
+
+    <!-- Gun Holster Belt & Buckle -->
+    <rect x="110" y="388" width="180" height="24" rx="4" fill="#7A3F16" stroke="#1E293B" stroke-width="3"/>
+    <!-- Big Gold Oval Buckle -->
+    <ellipse cx="200" cy="400" rx="22" ry="16" fill="url(#goldStar)" stroke="#1E293B" stroke-width="3"/>
+    <ellipse cx="200" cy="400" rx="14" ry="10" fill="none" stroke="#735C00" stroke-width="2"/>
+    <!-- Longhorn Bull in Center of Buckle -->
+    <path d="M192,398 Q200,404 208,398 Q212,392 208,394 Q200,398 192,394 Z" fill="#735C00"/>
+
+    <!-- Blue Denim Jeans Base -->
+    <path d="M120,412 L280,412 L285,490 L210,490 L200,435 L190,490 L115,490 Z" fill="#1D4ED8" stroke="#1E293B" stroke-width="3.5"/>
+    <!-- Yellow Stitch Lines on Jeans -->
+    <path d="M122,420 L278,420" fill="none" stroke="#FED130" stroke-width="2" stroke-dasharray="4,3"/>
+    <path d="M200,435 L200,490" fill="none" stroke="#FED130" stroke-width="2" stroke-dasharray="4,3"/>
+
+    <!-- Neck & Red Bandana -->
+    <rect x="180" y="180" width="40" height="40" fill="url(#skinGrad)" stroke="#1E293B" stroke-width="3"/>
+    <!-- Red Bandana Neckerchief with White Pattern -->
+    <path d="M150,210 Q200,245 250,210 Q215,225 200,250 Q185,225 150,210 Z" fill="#E52521" stroke="#1E293B" stroke-width="3"/>
+    <circle cx="200" cy="235" r="3" fill="#FFFFFF"/>
+    <circle cx="180" cy="222" r="2.5" fill="#FFFFFF"/>
+    <circle cx="220" cy="222" r="2.5" fill="#FFFFFF"/>
+
+    <!-- Head & Face -->
+    <!-- Ears -->
+    <ellipse cx="140" cy="145" rx="12" ry="18" fill="url(#skinGrad)" stroke="#1E293B" stroke-width="3"/>
+    <ellipse cx="260" cy="145" rx="12" ry="18" fill="url(#skinGrad)" stroke="#1E293B" stroke-width="3"/>
+    
+    <!-- Face Contour -->
+    <path d="M145,120 Q200,105 255,120 Q265,170 245,195 Q200,225 155,195 Q135,170 145,120 Z" fill="url(#skinGrad)" stroke="#1E293B" stroke-width="3.5"/>
+
+    <!-- Woody's Brown Hair -->
+    <path d="M142,125 Q150,95 200,90 Q250,95 258,125 Q250,112 200,108 Q150,112 142,125 Z" fill="#5C2D0C" stroke="#1E293B" stroke-width="2.5"/>
+
+    <!-- Friendly Eyes -->
+    <!-- Left Eye -->
+    <ellipse cx="178" cy="142" rx="11" ry="14" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+    <ellipse cx="180" cy="142" rx="6" ry="8" fill="#5C2D0C"/>
+    <circle cx="180" cy="142" r="3.5" fill="#1E293B"/>
+    <circle cx="182" cy="139" r="2" fill="#FFFFFF"/>
+
+    <!-- Right Eye -->
+    <ellipse cx="222" cy="142" rx="11" ry="14" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+    <ellipse cx="220" cy="142" rx="6" ry="8" fill="#5C2D0C"/>
+    <circle cx="220" cy="142" r="3.5" fill="#1E293B"/>
+    <circle cx="222" cy="139" r="2" fill="#FFFFFF"/>
+
+    <!-- Eyebrows (Warm & Friendly Expression) -->
+    <path d="M166,126 Q180,122 192,128" fill="none" stroke="#5C2D0C" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M208,128 Q220,122 234,126" fill="none" stroke="#5C2D0C" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- Nose -->
+    <path d="M198,142 Q206,155 196,162 Q202,165 206,161" fill="none" stroke="#965624" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Big Warm Smile & Cheeks -->
+    <!-- Rosy Cheek Blushes -->
+    <ellipse cx="160" cy="162" rx="8" ry="5" fill="#FF8A8A" opacity="0.4"/>
+    <ellipse cx="240" cy="162" rx="8" ry="5" fill="#FF8A8A" opacity="0.4"/>
+
+    <!-- Mouth -->
+    <path d="M172,170 Q200,195 228,170 Q200,182 172,170 Z" fill="#93000A" stroke="#1E293B" stroke-width="2.5"/>
+    <!-- White Teeth -->
+    <path d="M178,171 Q200,178 222,171 Q200,174 178,171 Z" fill="#FFFFFF"/>
+
+    <!-- Dimple on Chin -->
+    <path d="M196,198 Q200,202 204,198" fill="none" stroke="#965624" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- ICONIC SHERIFF COWBOY HAT -->
+    <g transform="translate(0, -10)">
+      <!-- Hat Crown -->
+      <path d="M150,90 Q160,20 200,18 Q240,20 250,90 Q200,75 150,90 Z" fill="url(#hatGrad)" stroke="#1E293B" stroke-width="4"/>
+      <!-- Center Crease in Crown -->
+      <path d="M195,20 Q200,55 198,80" fill="none" stroke="#4A1E05" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- Hat Band with Stitched Lace -->
+      <path d="M148,82 Q200,70 252,82 L254,92 Q200,80 146,92 Z" fill="url(#hatBand)" stroke="#1E293B" stroke-width="2.5"/>
+      <path d="M154,87 L160,89 M175,85 L181,87 M200,84 L206,86 M225,85 L231,87 M242,88 L248,90" fill="none" stroke="#FED130" stroke-width="1.8"/>
+
+      <!-- Hat Brim (Curved, Wide, Iconic Flared Edges) -->
+      <path d="M70,95 Q100,65 200,72 Q300,65 330,95 Q340,118 315,116 Q200,105 85,116 Q60,118 70,95 Z" fill="url(#hatGrad)" stroke="#1E293B" stroke-width="4"/>
+      <!-- Stitched Edge Around Brim -->
+      <path d="M85,98 Q115,76 200,81 Q285,76 315,98" fill="none" stroke="#4A1E05" stroke-width="2" stroke-dasharray="6,4"/>
+    </g>
+  </g>
+</svg>

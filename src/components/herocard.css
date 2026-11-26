@@ -1,0 +1,536 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@700;800&family=Titan+One&display=swap');
+
+.toy-hero-stage {
+  perspective: 1200px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.toy-hero-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 30%;
+  --gy: 24%;
+  width: 360px;
+  height: 556px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  will-change: transform;
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toy-hero-card.pop {
+  animation: toyCardBounce 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes toyCardBounce {
+  0%, 100% {
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(1);
+  }
+  25% {
+    transform: rotateX(calc(var(--rx) * 0.4)) rotateY(calc(var(--ry) * 0.4)) scale(1.04) translateZ(12px);
+  }
+  60% {
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(0.99);
+  }
+}
+
+.toy-hero-card * {
+  box-sizing: border-box;
+}
+
+.toy-hero-back {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(-5px);
+  filter: brightness(0.62);
+  pointer-events: none;
+}
+
+.toy-hero-main {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.42));
+}
+
+.toy-hero-logo {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  transform: translateZ(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.toy-hero-logo-t {
+  font-family: 'Titan One', cursive;
+  font-size: 32px;
+  line-height: 0.92;
+  color: #ffd82b;
+  -webkit-text-stroke: 2.5px #1b3c8c;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 #1b3c8c;
+  transform: rotate(-3deg);
+}
+
+.toy-hero-logo-b {
+  background: #d92626;
+  color: #ffec70;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.09em;
+  padding: 2px 12px 3px;
+  border: 2px solid #fff;
+  border-radius: 3px;
+  transform: rotate(-3deg) skewX(-6deg);
+  box-shadow: 0 3px 0 #1b3c8c;
+}
+
+.toy-hero-logo-n {
+  font-family: 'Titan One', cursive;
+  font-size: 34px;
+  line-height: 0.95;
+  color: #ffd82b;
+  -webkit-text-stroke: 2.5px #1b3c8c;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 #1b3c8c;
+}
+
+.toy-hero-age {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  transform: translateZ(8px);
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.toy-hero-try {
+  position: absolute;
+  top: 16px;
+  right: 46px;
+  z-index: 35;
+  transform: translateZ(22px);
+  width: 108px;
+  padding: 6px 10px 7px;
+  background: linear-gradient(180deg, #98dc49, #86c93a);
+  color: #1c4a0d;
+  border: 2.5px solid #fff;
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s ease;
+}
+
+.toy-hero-try:hover {
+  transform: translateZ(30px) scale(1.08) rotate(-2deg);
+  filter: brightness(1.1);
+}
+
+.toy-hero-try:active {
+  transform: translateZ(16px) scale(0.95);
+}
+
+.toy-hero-try::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 22px;
+  width: 14px;
+  height: 12px;
+  background: #86c93a;
+  clip-path: polygon(0 0, 100% 0, 20% 100%);
+}
+
+.toy-hero-arrow {
+  position: absolute;
+  top: 90px;
+  right: 16px;
+  width: 56px;
+  height: 56px;
+  transform: translateZ(14px) rotate(-8deg);
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.32));
+  transition: transform 0.3s ease;
+}
+
+.toy-hero-card.pop .toy-hero-arrow {
+  transform: translateZ(32px) rotate(-2deg) scale(1.18);
+}
+
+/* ==================== HERO FIGURE CUTOUT ==================== */
+/* Bounded cleanly inside packaging so suit NEVER spills below the box */
+.toy-hero-figure {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 76px;
+  bottom: 8px; /* sits down on the 3D floor behind the 82px lip */
+  transform: translateZ(30px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden; /* Fix: prevents any bottom overlap */
+  border-radius: 0 0 16px 16px;
+}
+
+.toy-hero-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  transform-origin: bottom center; /* Scale upwards from base */
+  transform: translateY(0px) scale(1.18);
+  filter: drop-shadow(0 14px 18px rgba(10, 24, 58, 0.45));
+  transition: transform 0.25s ease;
+}
+
+.toy-hero-card.pop .toy-hero-figure {
+  animation: toyHeroPop 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes toyHeroPop {
+  0%, 100% {
+    transform: translateZ(30px) scale(1);
+  }
+  30% {
+    transform: translateZ(96px) scale(1.12) translateY(-18px) rotate(-2deg);
+  }
+  60% {
+    transform: translateZ(70px) scale(1.06) translateY(-8px) rotate(2deg);
+  }
+}
+
+/* ==================== REAL 3D PRECISION MOLDED BLISTER CLAMSHELL ==================== */
+/* 100% seamless matching rounded curve: NO sharp fins poking out, NO overlapping side lines */
+.toy-hero-blister-3d {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 76px;
+  bottom: 68px; /* cleanly slides behind the 82px lip */
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.toy-hero-card.pop .toy-hero-blister-3d {
+  animation: blisterRecoil 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes blisterRecoil {
+  0%, 100% {
+    transform: translateZ(0px) scale(1);
+  }
+  25% {
+    transform: translateZ(10px) scale(1.02);
+  }
+  55% {
+    transform: translateZ(-3px) scale(0.99);
+  }
+  80% {
+    transform: translateZ(1px) scale(1.005);
+  }
+}
+
+/* Base Heat-Sealed Flange on Cardboard at Z=2px */
+.toy-hero-blister-flange {
+  position: absolute;
+  inset: -5px;
+  border-radius: 26px 26px 16px 16px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.4);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 255, 255, 0.2),
+    0 0 8px rgba(10, 30, 70, 0.18);
+  transform: translateZ(2px);
+  background: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+
+/* 3D Depth Slice 1: at Z=16px (Matching rounded curve, no sharp corners, no overlap) */
+.toy-hero-blister-depth-1 {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px 22px 14px 14px;
+  transform: translateZ(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(180, 225, 255, 0.08) 40%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.5),
+    0 4px 10px rgba(10, 25, 60, 0.15);
+  pointer-events: none;
+}
+
+/* 3D Depth Slice 2: at Z=32px (Matching rounded curve, optical depth bridge) */
+.toy-hero-blister-depth-2 {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px 22px 14px 14px;
+  transform: translateZ(32px);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(190, 230, 255, 0.1) 40%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  box-shadow:
+    inset 0 2px 8px rgba(255, 255, 255, 0.65),
+    0 6px 14px rgba(10, 25, 60, 0.2);
+  pointer-events: none;
+}
+
+/* 3D Front Face: at Z=48px (Crystal clear glossy front face with matching rounded corners) */
+.toy-hero-blister-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px 22px 14px 14px;
+  transform: translateZ(48px);
+  background:
+    radial-gradient(
+      ellipse 170px 130px at var(--gx) var(--gy),
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(255, 255, 255, 0.28) 38%,
+      transparent 72%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.12) 24%,
+      rgba(185, 228, 255, 0.18) 65%,
+      rgba(255, 255, 255, 0.32) 100%
+    );
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    inset 0 3px 12px rgba(255, 255, 255, 0.95),
+    inset 0 -5px 14px rgba(20, 55, 110, 0.28),
+    inset 3px 0 8px rgba(255, 255, 255, 0.6),
+    inset -3px 0 8px rgba(255, 255, 255, 0.6),
+    0 12px 28px rgba(10, 28, 60, 0.25);
+  backdrop-filter: blur(0.2px);
+  transition: filter 0.2s ease;
+  pointer-events: none;
+}
+
+/* Specular highlight streak (Left shoulder) */
+.toy-hero-blister-front::before {
+  content: '';
+  position: absolute;
+  top: 8%;
+  left: 10px;
+  width: 10px;
+  height: 68%;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.4) 45%,
+    rgba(255, 255, 255, 0.05) 85%,
+    transparent 100%
+  );
+  filter: blur(1.5px);
+  pointer-events: none;
+}
+
+/* Specular highlight streak (Right shoulder) */
+.toy-hero-blister-front::after {
+  content: '';
+  position: absolute;
+  top: 14%;
+  right: 12px;
+  width: 6px;
+  height: 52%;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.75) 0%,
+    rgba(255, 255, 255, 0.22) 70%,
+    transparent 100%
+  );
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+/* Flash shine wave on front face when popped */
+.toy-hero-card.pop .toy-hero-blister-front {
+  animation: blisterGlint 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes blisterGlint {
+  0% {
+    filter: brightness(1);
+  }
+  25% {
+    filter: brightness(1.75) drop-shadow(0 0 16px rgba(255, 255, 255, 0.9));
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+/* ==================== 3D OPEN-BOX TRAY & LIP ==================== */
+.toy-hero-tray {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 224px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.toy-hero-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 50px;
+  background: linear-gradient(180deg, #75a5e3, #3567b0);
+  transform-origin: center bottom;
+  transform: rotateX(-90deg);
+}
+
+.toy-hero-wl {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 50px;
+  height: 214px;
+  background: #3d72be;
+  transform-origin: left bottom;
+  transform: rotateY(-90deg);
+  clip-path: polygon(0 0, 100% 62%, 100% 100%, 0 100%);
+}
+
+.toy-hero-wr {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 50px;
+  height: 214px;
+  background: #2f5da3;
+  transform-origin: right bottom;
+  transform: rotateY(90deg);
+  clip-path: polygon(0 62%, 100% 0, 100% 100%, 0 100%);
+}
+
+.toy-hero-lip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 82px;
+  transform: translateZ(50px);
+  background: linear-gradient(180deg, #4a83cf, #3567b0);
+  border-top: 2px solid rgba(255, 255, 255, 0.45);
+  border-radius: 0 0 8px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.38);
+  pointer-events: auto;
+}
+
+.toy-hero-plate {
+  flex: 1;
+  margin: 0 8px;
+  background: #26458a;
+  border: 1.5px solid #6fa3e8;
+  border-radius: 10px;
+  padding: 6px 8px;
+  text-align: center;
+}
+
+.toy-hero-barcode {
+  width: 66px;
+  height: 17px;
+  background: #fff;
+  border-radius: 2px;
+  padding: 2px 4px;
+}
+
+.toy-hero-barcode div {
+  width: 100%;
+  height: 100%;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #111 0 2px,
+    transparent 2px 4px,
+    #111 4px 5px,
+    transparent 5px 7px,
+    #111 7px 9.5px,
+    transparent 9.5px 11px
+  );
+}
+
+/* ==================== 3D BURST SPARKLES ==================== */
+.toy-hero-burst {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 45;
+  transform: translateZ(80px);
+}
+
+.toy-hero-sparkle {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  opacity: 0;
+  animation: sparklePop 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sparklePop {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.2) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(140deg);
+  }
+}
+
+/* Responsive scaling for mobile viewports */
+@media (max-width: 440px) {
+  .toy-hero-stage {
+    padding: 8px 0;
+    transform: scale(0.92);
+    transform-origin: center top;
+  }
+}
+
+@media (max-width: 380px) {
+  .toy-hero-stage {
+    padding: 4px 0;
+    transform: scale(0.82);
+    transform-origin: center top;
+  }
+}
